@@ -1,4 +1,4 @@
-This is **Notebook Grid Cricket** (`cricket-expo`), an Expo / React Native mobile application (Android, iOS, and Web) built with TypeScript in strict mode. Prioritize mobile-first patterns, responsive portrait/landscape layouts, performance, and cross-platform compatibility.
+This is **Notebook Arcade** (`cricket-expo`), a modular multi-game Expo / React Native mobile & web application (Android, iOS, and Web) built with TypeScript in strict mode. Prioritize mobile-first patterns, responsive portrait/landscape layouts, performance, strict game isolation, and cross-platform compatibility.
 
 ## Tech Stack
 
@@ -28,20 +28,33 @@ Run `npx tsc --noEmit` before declaring any task done.
 
 ## Project Structure & Architecture
 
-This app does **not** use `expo-router`. Navigation is state-driven via `CricketEngine`:
+This app does **not** use `expo-router`. Navigation between the Arcade Hub and active games is managed via React state in `App.tsx`, and each mini-game manages its own internal screens.
 
-- `index.ts` → `App.tsx`: loads `PatrickHand_400Regular`, initializes audio (`initSound`, `playIntroOnce`), handles Android `BackHandler`, wraps views in `SafeAreaProvider` / `NotebookPaper` / `ScreenFade`, and renders `ModalHost` and `IntroSplash`.
-- `src/game/`:
-  - `CricketEngine.ts`: match rules, state machine (`state.screen`: `'menu' | 'setup' | 'toss' | 'game' | 'result'`), AI turns, timers, modals, and power-ups (`FH`, `2X`, bonus free hit / bonus wicket).
-  - `rules.ts`: 10×10 grid distribution, scoring, and result helpers.
-  - `types.ts`: shared TypeScript interfaces and union types.
-  - `useCricketGame.ts`: React binding using `useSyncExternalStore`.
-  - `sound.ts`: `expo-audio` playback wrapper + intro-once guard.
+- `index.ts` → `App.tsx`: loads `PatrickHand_400Regular`, initializes audio (`initSound`, `playIntroOnce`), wraps views in `SafeAreaProvider` / `NotebookPaper`, renders `IntroSplash` on cold start, and switches between `HubScreen` and the active game's `EntryComponent`.
+- `src/shared/`: shared platform utilities & reusable notebook UI primitives ONLY (never imports from `src/games/` or `src/hub/`):
+  - `theme.ts`: colors, `fonts.hand`, `textBase`, `sketchBorder()`.
+  - `sound.ts`: `expo-audio` playback wrapper, intro-once guard, and synced mute state (`isSoundMuted`, `toggleSoundMuted`, `useSoundMuted`).
   - `feedback.ts`: `expo-haptics` wrappers (safe no-op on web).
-- `src/screens/`: `MenuScreen.tsx`, `SetupScreen.tsx`, `TossScreen.tsx`, `GameScreen.tsx`, `ResultScreen.tsx`.
-- `src/ui/`: custom notebook/crayon UI components (`NotebookPaper`, `Grid`, `SketchButton`, `SketchPanel`, `Crayon`, `Doodle`, `Confetti`, `IntroSplash`, `TurnBanner`, `LastBalls`, `BigPopup`, `ToastView`, `ModalHost`, `Chip`, `ScreenFade`).
-- `src/theme.ts`: theme colors, typography, and layout tokens.
+  - `ui/`: `NotebookPaper`, `ScreenFade`, `IntroSplash`, `SketchButton`, `SketchPanel`, `Chip`, `Crayon`, `Confetti`, `ToastView`.
+- `src/hub/`:
+  - `gameRegistry.ts`: single source of truth registering all games (`id`, `title`, `subtitle`, `category`, `status`, `IconComponent`, `EntryComponent`).
+  - `HubScreen.tsx`: Notebook Arcade landing page with filter chips, featured hero card, global sound toggle, and responsive 1/2/3-column grid.
+  - `PlaceholderIcons.tsx`: SVG icons for `coming-soon` game cards.
+- `src/games/`: strictly isolated mini-games (NO cross-imports allowed between sibling game folders):
+  - `notebook-cricket/`:
+    - `index.tsx`: `NotebookCricketEntry` (`onExitToHub`, Android `BackHandler`, `useCricketGame` disposal on unmount).
+    - `engine/`: `CricketEngine.ts`, `rules.ts`, `types.ts`, `useCricketGame.ts`, `cricketTheme.ts`.
+    - `screens/`: `MenuScreen.tsx`, `SetupScreen.tsx`, `TossScreen.tsx`, `GameScreen.tsx`, `ResultScreen.tsx`.
+    - `components/`: `Grid.tsx`, `TurnBanner.tsx`, `LastBalls.tsx`, `BigPopup.tsx`, `ModalHost.tsx`, `Doodle.tsx`.
 - `assets/`: app icons, splash icon, and `assets/sounds/*.wav`.
+- `docs/`: architecture and game-authoring guides (`docs/ARCHITECTURE.md`, `docs/ADDING_A_GAME.md`).
+
+### Game Isolation Rules
+
+- Files inside `src/games/<game-id>/` may import from `src/shared/*`, NEVER from `src/games/<other-game-id>/`.
+- Files inside `src/shared/` and `App.tsx` must NEVER import directly from `src/games/*`.
+- Games must cancel all timers/listeners on unmount (`onExitToHub`).
+- Adding a new mini-game only requires creating `src/games/<new-game>/` and registering one entry in `src/hub/gameRegistry.ts`. See `docs/ADDING_A_GAME.md`.
 
 ## Building with EAS
 
