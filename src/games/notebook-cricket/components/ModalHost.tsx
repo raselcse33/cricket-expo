@@ -1,11 +1,11 @@
 import { Modal, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { colors, fonts } from '../theme';
-import type { CricketEngine } from '../game/CricketEngine';
-import type { GameState } from '../game/types';
-import { oversText, playerNames, totalBalls } from '../game/rules';
-import { CrayonUnderline } from './Crayon';
-import { SketchButton } from './SketchButton';
-import { SketchPanel } from './SketchPanel';
+import { colors, fonts } from '../../../shared/theme';
+import type { CricketEngine } from '../engine/CricketEngine';
+import type { GameState } from '../engine/types';
+import { oversText, playerNames, totalBalls } from '../engine/rules';
+import { CrayonUnderline } from '../../../shared/ui/Crayon';
+import { SketchButton } from '../../../shared/ui/SketchButton';
+import { SketchPanel } from '../../../shared/ui/SketchPanel';
 
 const BULLET_COLORS = [colors.red, colors.blue, colors.green, colors.orange, colors.purple];
 

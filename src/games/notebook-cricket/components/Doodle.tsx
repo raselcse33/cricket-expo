@@ -1,5 +1,5 @@
 import Svg, { Circle, G, Path } from 'react-native-svg';
-import { colors } from '../theme';
+import { colors } from '../../../shared/theme';
 
 /** Bat, ball and chalk line from the web menu screen. */
 export function Doodle({ size = 170 }: { size?: number }) {

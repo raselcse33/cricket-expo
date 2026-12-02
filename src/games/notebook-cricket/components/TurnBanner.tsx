@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { playerNames } from '../game/rules';
-import type { GameState } from '../game/types';
-import { colors, fonts, teamColor } from '../theme';
+import { playerNames } from '../engine/rules';
+import type { GameState } from '../engine/types';
+import { colors, fonts } from '../../../shared/theme';
+import { teamColor } from '../engine/cricketTheme';
 
 const TINT: Record<string, string> = {
   [colors.blue]: colors.blueTint,

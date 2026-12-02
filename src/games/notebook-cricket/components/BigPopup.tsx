@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts } from '../theme';
-import type { FeedState } from '../game/types';
-import { Confetti } from './Confetti';
-import { CrayonUnderline } from './Crayon';
+import { colors, fonts } from '../../../shared/theme';
+import type { FeedState } from '../engine/types';
+import { Confetti } from '../../../shared/ui/Confetti';
+import { CrayonUnderline } from '../../../shared/ui/Crayon';
 
 const TITLES: Record<FeedState['kind'], string> = {
   four: 'FOUR!',

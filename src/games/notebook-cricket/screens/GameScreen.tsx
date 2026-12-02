@@ -1,19 +1,20 @@
 import { useCallback, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import type { CricketEngine } from '../game/CricketEngine';
-import type { Cell, GameState } from '../game/types';
-import { isHumanBatting, oversText, playerNames, totalBalls } from '../game/rules';
-import { colors, fonts, teamColor } from '../theme';
-import { BigPopup } from '../ui/BigPopup';
-import { FxChip } from '../ui/Chip';
-import { CrayonUnderline } from '../ui/Crayon';
-import { Grid } from '../ui/Grid';
-import { LastBalls } from '../ui/LastBalls';
-import { SketchButton } from '../ui/SketchButton';
-import { SketchPanel } from '../ui/SketchPanel';
-import { ToastView } from '../ui/ToastView';
-import { TurnBanner } from '../ui/TurnBanner';
+import type { CricketEngine } from '../engine/CricketEngine';
+import type { Cell, GameState } from '../engine/types';
+import { isHumanBatting, oversText, playerNames, totalBalls } from '../engine/rules';
+import { colors, fonts } from '../../../shared/theme';
+import { teamColor } from '../engine/cricketTheme';
+import { BigPopup } from '../components/BigPopup';
+import { FxChip } from '../../../shared/ui/Chip';
+import { CrayonUnderline } from '../../../shared/ui/Crayon';
+import { Grid } from '../components/Grid';
+import { LastBalls } from '../components/LastBalls';
+import { SketchButton } from '../../../shared/ui/SketchButton';
+import { SketchPanel } from '../../../shared/ui/SketchPanel';
+import { ToastView } from '../../../shared/ui/ToastView';
+import { TurnBanner } from '../components/TurnBanner';
 
 interface Props {
   state: GameState;

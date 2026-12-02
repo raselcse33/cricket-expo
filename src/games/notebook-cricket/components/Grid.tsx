@@ -1,7 +1,8 @@
 import { memo, useCallback, useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, valueColor, valueTint } from '../theme';
-import type { Cell } from '../game/types';
+import { colors, fonts } from '../../../shared/theme';
+import { valueColor, valueTint } from '../engine/cricketTheme';
+import type { Cell } from '../engine/types';
 
 /** Faint diagonal crayon bands make the hidden board feel colourful, not empty. */
 const HIDDEN_TINTS = [

@@ -8,11 +8,55 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { colors, fonts } from '../theme';
 import { CrayonDots, CrayonSwipe } from './Crayon';
-import { Doodle } from './Doodle';
 
 const HOLD_MS = 2600;
+
+function ArcadeSplashDoodle({ size = 130 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 200 200" fill="none">
+      {/* Notebook page with folded corner */}
+      <Path
+        d="M36 28 H144 L166 50 V168 H36 Z"
+        fill="rgba(253,253,246,0.9)"
+        stroke={colors.blue}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M144 28 V50 H166"
+        stroke={colors.blue}
+        strokeWidth={3.5}
+        strokeLinejoin="round"
+      />
+      {/* 3x3 mini grid */}
+      <Rect
+        x={58}
+        y={64}
+        width={84}
+        height={84}
+        rx={8}
+        stroke={colors.red}
+        strokeWidth={3.5}
+      />
+      <Path d="M86 64 V148 M114 64 V148 M58 92 H142 M58 120 H142" stroke={colors.blue} strokeWidth={2.5} />
+      {/* Playful marks */}
+      <Circle cx={72} cy={78} r={7} stroke={colors.green} strokeWidth={3.5} />
+      <Path d="M94 100 L106 112 M106 100 L94 112" stroke={colors.red} strokeWidth={3.5} strokeLinecap="round" />
+      <Circle cx={128} cy={134} r={7} stroke={colors.orange} strokeWidth={3.5} />
+      {/* Star */}
+      <Path
+        d="M168 134 L173 145 L185 147 L176 155 L178 167 L168 161 L158 167 L160 155 L151 147 L163 145 Z"
+        fill={colors.goldTint}
+        stroke={colors.goldInk}
+        strokeWidth={3}
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
 
 export function IntroSplash({ onDone }: { onDone: () => void }) {
   const { width, height } = useWindowDimensions();
@@ -112,7 +156,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
     <Animated.View style={[styles.root, { opacity: fade }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Welcome to Notebook Grid Cricket. Tap to start."
+        accessibilityLabel="Welcome to Notebook Arcade. Tap to start."
         onPress={finish}
         style={styles.press}
       >
@@ -163,7 +207,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
             },
           ]}
         >
-          <Doodle size={doodleSize} />
+          <ArcadeSplashDoodle size={doodleSize} />
         </Animated.View>
 
         <Animated.View
@@ -182,7 +226,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
             },
           ]}
         >
-          <Text style={styles.kicker}>A LITTLE CRICKET FROM OUR OLD NOTEBOOKS</Text>
+          <Text style={styles.kicker}>CLASSIC GAMES FROM OUR OLD NOTEBOOKS</Text>
 
           <View style={styles.titleWrap}>
             <CrayonSwipe
@@ -203,7 +247,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
             >
               <Text style={{ color: colors.blue }}>Notebook</Text>
               {'\n'}
-              <Text style={{ color: colors.red }}>Grid Cricket</Text>
+              <Text style={{ color: colors.red }}>Arcade</Text>
             </Text>
           </View>
 
@@ -213,7 +257,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
             style={styles.dots}
           />
 
-          <Text style={styles.tagline}>Remember the cricket we played on the last pages?</Text>
+          <Text style={styles.tagline}>Back-page classics, sketched and ready to play</Text>
 
           <Animated.Text
             style={[

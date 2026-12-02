@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, valueColor, valueTint } from '../theme';
-import type { CellValue, HistoryEntry } from '../game/types';
+import { colors, fonts } from '../../../shared/theme';
+import { valueColor, valueTint } from '../engine/cricketTheme';
+import type { CellValue, HistoryEntry } from '../engine/types';
 
 function entryValue(entry: HistoryEntry): CellValue {
   if (entry.kind === 'wicket') return 'W';

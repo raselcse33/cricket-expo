@@ -7,16 +7,17 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import type { CricketEngine } from '../game/CricketEngine';
-import type { GameState } from '../game/types';
-import { colors, fonts } from '../theme';
-import { CrayonDots, CrayonSwipe } from '../ui/Crayon';
-import { Doodle } from '../ui/Doodle';
-import { SketchButton } from '../ui/SketchButton';
+import type { CricketEngine } from '../engine/CricketEngine';
+import type { GameState } from '../engine/types';
+import { colors, fonts } from '../../../shared/theme';
+import { CrayonDots, CrayonSwipe } from '../../../shared/ui/Crayon';
+import { Doodle } from '../components/Doodle';
+import { SketchButton } from '../../../shared/ui/SketchButton';
 
 interface Props {
   state: GameState;
   engine: CricketEngine;
+  onExitToHub: () => void;
 }
 
 function Badge({ text, color, wash }: { text: string; color: string; wash: string }) {
@@ -27,7 +28,7 @@ function Badge({ text, color, wash }: { text: string; color: string; wash: strin
   );
 }
 
-export function MenuScreen({ state, engine }: Props) {
+export function MenuScreen({ state, engine, onExitToHub }: Props) {
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
   const showDoodle = width > 560 || height > 600;
@@ -108,6 +109,11 @@ export function MenuScreen({ state, engine }: Props) {
             onPress={() => engine.openGame('pvp')}
           />
           <View style={styles.smallRow}>
+            <SketchButton
+              label="← Arcade"
+              size="small"
+              onPress={onExitToHub}
+            />
             <SketchButton
               label="How to play"
               size="small"

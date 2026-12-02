@@ -11,8 +11,8 @@ import {
   hapticMedium,
   hapticSuccess,
   hapticWarning,
-} from './feedback';
-import { playSound, setSoundMuted } from './sound';
+} from '../../../shared/feedback';
+import { isSoundMuted, playSound, setSoundMuted } from '../../../shared/sound';
 import type {
   BatBowl,
   CellValue,
@@ -80,7 +80,7 @@ type Listener = () => void;
  * breaks, unlock delays) live here instead of in component effects.
  */
 export class CricketEngine {
-  private state: GameState = INITIAL_STATE;
+  private state: GameState = { ...INITIAL_STATE, soundOn: !isSoundMuted() };
   private listeners = new Set<Listener>();
   private timers = new Set<ReturnType<typeof setTimeout>>();
   private session = 0;

@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
-import type { CricketEngine } from '../game/CricketEngine';
-import type { GameState } from '../game/types';
-import { colors, fonts } from '../theme';
-import { Chip } from '../ui/Chip';
-import { CrayonUnderline } from '../ui/Crayon';
-import { SketchButton } from '../ui/SketchButton';
+import type { CricketEngine } from '../engine/CricketEngine';
+import type { GameState } from '../engine/types';
+import { colors, fonts } from '../../../shared/theme';
+import { Chip } from '../../../shared/ui/Chip';
+import { CrayonUnderline } from '../../../shared/ui/Crayon';
+import { SketchButton } from '../../../shared/ui/SketchButton';
 
 interface Props {
   state: GameState;

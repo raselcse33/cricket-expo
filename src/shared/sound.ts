@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
 export type SoundName =
@@ -57,9 +58,14 @@ const VOLUMES: Record<SoundName, number> = {
 };
 
 const players: Partial<Record<SoundName, AudioPlayer>> = {};
+const soundListeners = new Set<() => void>();
 let muted = false;
 let initialized = false;
 let introPlayed = false;
+
+function notifySoundListeners() {
+  soundListeners.forEach((listener) => listener());
+}
 
 export function initSound() {
   if (initialized) return;
@@ -81,8 +87,31 @@ export function initSound() {
   });
 }
 
+export function isSoundMuted(): boolean {
+  return muted;
+}
+
 export function setSoundMuted(value: boolean) {
+  if (muted === value) return;
   muted = value;
+  notifySoundListeners();
+}
+
+export function toggleSoundMuted(): boolean {
+  setSoundMuted(!muted);
+  if (!muted) playSound('tap');
+  return muted;
+}
+
+export function subscribeSound(listener: () => void): () => void {
+  soundListeners.add(listener);
+  return () => {
+    soundListeners.delete(listener);
+  };
+}
+
+export function useSoundMuted(): boolean {
+  return useSyncExternalStore(subscribeSound, isSoundMuted, isSoundMuted);
 }
 
 export function playSound(name: SoundName) {

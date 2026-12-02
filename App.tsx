@@ -1,27 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PatrickHand_400Regular } from '@expo-google-fonts/patrick-hand';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { BackHandler, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
-import { useCricketGame } from './src/game/useCricketGame';
-import { initSound, playIntroOnce } from './src/game/sound';
-import { colors } from './src/theme';
-import { MenuScreen } from './src/screens/MenuScreen';
-import { SetupScreen } from './src/screens/SetupScreen';
-import { TossScreen } from './src/screens/TossScreen';
-import { GameScreen } from './src/screens/GameScreen';
-import { ResultScreen } from './src/screens/ResultScreen';
-import { IntroSplash } from './src/ui/IntroSplash';
-import { ModalHost } from './src/ui/ModalHost';
-import { NotebookPaper } from './src/ui/NotebookPaper';
-import { ScreenFade } from './src/ui/ScreenFade';
+import { GAME_REGISTRY } from './src/hub/gameRegistry';
+import { HubScreen } from './src/hub/HubScreen';
+import { initSound, playIntroOnce } from './src/shared/sound';
+import { colors } from './src/shared/theme';
+import { IntroSplash } from './src/shared/ui/IntroSplash';
+import { NotebookPaper } from './src/shared/ui/NotebookPaper';
+import { ScreenFade } from './src/shared/ui/ScreenFade';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({ PatrickHand_400Regular });
   const [showIntro, setShowIntro] = useState(true);
-  const { state, engine } = useCricketGame();
+  const [activeGameId, setActiveGameId] = useState<string | null>(null);
 
   const ready = fontsLoaded || Boolean(fontError);
 
@@ -35,33 +30,26 @@ export default function App() {
   }, [ready]);
 
   useEffect(() => {
+    if (!showIntro) return;
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (showIntro) {
-        setShowIntro(false);
-        return true;
-      }
-      if (state.modal) return true; // the modal handles back itself
-      switch (state.screen) {
-        case 'game':
-          engine.openQuit();
-          return true;
-        case 'setup':
-        case 'toss':
-          engine.backToMenu();
-          return true;
-        case 'result':
-          engine.showMenu();
-          return true;
-        default:
-          return false;
-      }
+      setShowIntro(false);
+      return true;
     });
     return () => subscription.remove();
-  }, [engine, showIntro, state.modal, state.screen]);
+  }, [showIntro]);
+
+  const handleExitToHub = useCallback(() => {
+    setActiveGameId(null);
+  }, []);
 
   if (!ready) {
     return <View style={styles.loading} />;
   }
+
+  const activeGame = activeGameId
+    ? GAME_REGISTRY.find((game) => game.id === activeGameId && game.EntryComponent)
+    : null;
+  const ActiveEntry = activeGame?.EntryComponent;
 
   return (
     <SafeAreaProvider>
@@ -69,18 +57,15 @@ export default function App() {
       <View style={styles.root}>
         <NotebookPaper>
           <SafeAreaView style={styles.flex} edges={['top', 'bottom', 'left', 'right']}>
-            <ScreenFade key={state.screen}>
-              {state.screen === 'menu' ? (
-                <MenuScreen state={state} engine={engine} />
-              ) : null}
-              {state.screen === 'setup' ? <SetupScreen state={state} engine={engine} /> : null}
-              {state.screen === 'toss' ? <TossScreen state={state} engine={engine} /> : null}
-              {state.screen === 'game' ? <GameScreen state={state} engine={engine} /> : null}
-              {state.screen === 'result' ? <ResultScreen state={state} engine={engine} /> : null}
-            </ScreenFade>
+            {ActiveEntry ? (
+              <ActiveEntry onExitToHub={handleExitToHub} />
+            ) : (
+              <ScreenFade key="hub">
+                <HubScreen onLaunchGame={setActiveGameId} />
+              </ScreenFade>
+            )}
           </SafeAreaView>
         </NotebookPaper>
-        <ModalHost state={state} engine={engine} />
         {showIntro ? <IntroSplash onDone={() => setShowIntro(false)} /> : null}
       </View>
     </SafeAreaProvider>

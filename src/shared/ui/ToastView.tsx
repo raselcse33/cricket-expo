@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
-import type { ToastState } from '../game/types';
 
-export function ToastView({ toast, bottom = 18 }: { toast: ToastState | null; bottom?: number }) {
-  const [shown, setShown] = useState<ToastState | null>(null);
+export interface ToastItem {
+  id: number;
+  text: string;
+}
+
+export function ToastView({ toast, bottom = 18 }: { toast: ToastItem | null; bottom?: number }) {
+  const [shown, setShown] = useState<ToastItem | null>(null);
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {

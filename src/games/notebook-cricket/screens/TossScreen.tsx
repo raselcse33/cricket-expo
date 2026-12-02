@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import type { CricketEngine } from '../game/CricketEngine';
-import type { GameState } from '../game/types';
-import { playerNames } from '../game/rules';
-import { colors, fonts, teamColor } from '../theme';
-import { CrayonDots } from '../ui/Crayon';
-import { SketchButton } from '../ui/SketchButton';
+import type { CricketEngine } from '../engine/CricketEngine';
+import type { GameState } from '../engine/types';
+import { playerNames } from '../engine/rules';
+import { colors, fonts } from '../../../shared/theme';
+import { teamColor } from '../engine/cricketTheme';
+import { CrayonDots } from '../../../shared/ui/Crayon';
+import { SketchButton } from '../../../shared/ui/SketchButton';
 
 interface Props {
   state: GameState;
